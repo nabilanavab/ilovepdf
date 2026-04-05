@@ -54,7 +54,7 @@ class Bot(ILovePDF):
             plugins = { "root" : "plugins" }    # Type: dict[str, str]
         )
 
-    async def start(self):
+    async def start(self, **kwargs):
         """Initialize the bot by loading banned users, beta users, and custom thumbnails."""
 
         if dataBASE.MONGODB_URI:
