@@ -24,6 +24,8 @@
 
 # Enjoy the API
 
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/VspGPT/ilovepdf)
+
 <i>iLovePDF is an easy-to-use, open-source Telegram PDF bot fully written in Python 🐍. This versatile tool allows you to perform a wide range of PDF manipulations, including converting PDFs to images, converting images and documents to PDFs, creating PDFs from websites, adding watermarks, encryption, and much more.</i>
 <br><br>
 <b>Released Under Apache License.</b><br>
