@@ -1,4 +1,5 @@
-FROM python:3.11
+FROM python:3.11-bookworm
+
 RUN mkdir /pdf && chmod 777 /pdf
 
 WORKDIR /ILovePDF
@@ -9,13 +10,15 @@ RUN pip install --upgrade pip && pip install -r requirements.txt
 COPY ILovePDF/libgenesis/requirements.txt requirements.txt
 RUN pip install -r requirements.txt
 
-RUN apt update
-RUN apt install -y ocrmypdf
-RUN apt install -y wkhtmltopdf
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    ocrmypdf \
+    wkhtmltopdf \
+    tree \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY /ILovePDF .
 
-RUN apt-get install -y tree
 RUN tree
 
-CMD bash run.sh
+CMD ["bash", "run.sh"]
